@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html class="light" lang="zh-CN"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>智能购物清单 - NutriFlow (膳流 · 智控)</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#13ec5b",
+                        "background-light": "#f6f8f6",
+                        "background-dark": "#102216",
+                    },
+                    fontFamily: {
+                        "display": ["Space Grotesk", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.5rem",
+                        "lg": "1rem",
+                        "xl": "1.5rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+<style type="text/tailwindcss">
+        body {
+            font-family: 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Space Grotesk', sans-serif;
+        }
+        .checkbox-custom {
+            --checkbox-tick-svg: url('data:image/svg+xml,%3csvg viewBox=%270 0 16 16%27 fill=%27rgb(17,24,19)%27 xmlns=%27http://www.w3.org/2000/svg%27%3e%3cpath d=%27M12.207 4.793a1 1 0 010 1.414l-5 5a1 1 0 01-1.414 0l-2-2a1 1 0 011.414-1.414L6.5 9.086l4.293-4.293a1 1 0 011.414 0z%27/%3e%3c/svg%3e');
+        }
+    </style>
+<style>
+        body {
+            min-height: 100dvh;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark min-h-screen text-[#111813] dark:text-white">
+<div class="max-w-[430px] mx-auto bg-white dark:bg-background-dark min-h-screen shadow-2xl relative overflow-x-hidden flex flex-col">
+<header class="sticky top-0 z-50 bg-white/80 dark:bg-background-dark/80 backdrop-blur-md border-b border-gray-100 dark:border-gray-800">
+<div class="flex items-center p-4 justify-between">
+<div class="text-[#111813] dark:text-white flex size-10 shrink-0 items-center justify-center rounded-full hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors">
+<span class="material-symbols-outlined">arrow_back_ios_new</span>
+</div>
+<h2 class="text-[#111813] dark:text-white text-lg font-bold leading-tight tracking-tight flex-1 text-center">智能购物清单</h2>
+<div class="flex items-center justify-end">
+<button class="bg-primary hover:bg-primary/90 text-black px-4 py-2 rounded-full text-sm font-bold transition-all shadow-sm active:scale-95">
+                    立即下单
+                </button>
+</div>
+</div>
+</header>
+<main class="flex-1 pb-32">
+<div class="mt-4 px-4">
+<div class="bg-primary/10 dark:bg-primary/5 rounded-xl p-1 border border-primary/20">
+<div class="flex items-center gap-2 px-3 pt-3">
+<span class="material-symbols-outlined text-primary text-xl">auto_awesome</span>
+<h3 class="text-[#111813] dark:text-white text-base font-bold tracking-tight">AI 智能补货建议</h3>
+</div>
+<div class="flex items-center gap-4 px-3 min-h-[72px] py-2 justify-between">
+<div class="flex items-center gap-4">
+<div class="flex size-7 items-center justify-center checkbox-custom">
+<input class="h-6 w-6 rounded-full border-[#dbe6df] border-2 bg-transparent text-primary checked:bg-primary checked:border-primary checked:bg-[image:--checkbox-tick-svg] focus:ring-0 focus:ring-offset-0 focus:outline-none transition-all cursor-pointer" type="checkbox"/>
+</div>
+<div class="flex flex-col justify-center">
+<p class="text-[#111813] dark:text-white text-base font-semibold leading-tight line-clamp-1">鸡蛋 (10枚)</p>
+<p class="text-[#61896f] dark:text-gray-400 text-xs font-medium leading-normal">基于您的使用习惯，库存即将耗尽</p>
+</div>
+</div>
+<div class="shrink-0">
+<button class="bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 px-3 py-1 rounded-full text-[#111813] dark:text-white text-sm font-bold">加入</button>
+</div>
+</div>
+</div>
+</div>
+<div class="h-4"></div>
+<section>
+<div class="flex items-center justify-between px-4 pt-4 pb-1">
+<h2 class="text-[#111813] dark:text-white text-[18px] font-bold tracking-tight">生鲜区 (A区)</h2>
+<span class="material-symbols-outlined text-gray-400">more_horiz</span>
+</div>
+<div class="px-4 checkbox-custom">
+<label class="flex items-center gap-x-4 py-4 border-b border-gray-50 dark:border-gray-800/50">
+<input class="h-6 w-6 rounded border-[#dbe6df] border-2 bg-transparent text-primary checked:bg-primary checked:border-primary checked:bg-[image:--checkbox-tick-svg] focus:ring-0 focus:ring-offset-0 focus:outline-none transition-all" type="checkbox"/>
+<div class="flex-1">
+<p class="text-[#111813] dark:text-white text-base font-medium">菠菜 (200g)</p>
+<p class="text-xs text-gray-400">货架 2 • 有机蔬菜</p>
+</div>
+<span class="material-symbols-outlined text-gray-300">drag_indicator</span>
+</label>
+<label class="flex items-center gap-x-4 py-4 border-b border-gray-50 dark:border-gray-800/50">
+<input checked="" class="h-6 w-6 rounded border-[#dbe6df] border-2 bg-transparent text-primary checked:bg-primary checked:border-primary checked:bg-[image:--checkbox-tick-svg] focus:ring-0 focus:ring-offset-0 focus:outline-none transition-all" type="checkbox"/>
+<div class="flex-1">
+<p class="text-[#111813] dark:text-white text-base font-medium line-through opacity-50">全脂牛奶 (1L)</p>
+<p class="text-xs text-gray-400">乳制品区</p>
+</div>
+<span class="material-symbols-outlined text-gray-300">drag_indicator</span>
+</label>
+<label class="flex items-center gap-x-4 py-4">
+<input class="h-6 w-6 rounded border-[#dbe6df] border-2 bg-transparent text-primary checked:bg-primary checked:border-primary checked:bg-[image:--checkbox-tick-svg] focus:ring-0 focus:ring-offset-0 focus:outline-none transition-all" type="checkbox"/>
+<div class="flex-1">
+<p class="text-[#111813] dark:text-white text-base font-medium">牛油果 (3个)</p>
+<p class="text-xs text-gray-400">水果区</p>
+</div>
+<span class="material-symbols-outlined text-gray-300">drag_indicator</span>
+</label>
+</div>
+</section>
+<div class="h-4 bg-background-light dark:bg-gray-900/30"></div>
+<section>
+<div class="flex items-center justify-between px-4 pt-6 pb-1">
+<h2 class="text-[#111813] dark:text-white text-[18px] font-bold tracking-tight">调料区 (C区)</h2>
+<span class="material-symbols-outlined text-gray-400">more_horiz</span>
+</div>
+<div class="px-4 checkbox-custom">
+<label class="flex items-center gap-x-4 py-4 border-b border-gray-50 dark:border-gray-800/50">
+<input class="h-6 w-6 rounded border-[#dbe6df] border-2 bg-transparent text-primary checked:bg-primary checked:border-primary checked:bg-[image:--checkbox-tick-svg] focus:ring-0 focus:ring-offset-0 focus:outline-none transition-all" type="checkbox"/>
+<div class="flex-1">
+<p class="text-[#111813] dark:text-white text-base font-medium">海盐 (补充装)</p>
+<p class="text-xs text-gray-400">散装区 • 500g</p>
+</div>
+<span class="material-symbols-outlined text-gray-300">drag_indicator</span>
+</label>
+<label class="flex items-center gap-x-4 py-4">
+<input class="h-6 w-6 rounded border-[#dbe6df] border-2 bg-transparent text-primary checked:bg-primary checked:border-primary checked:bg-[image:--checkbox-tick-svg] focus:ring-0 focus:ring-offset-0 focus:outline-none transition-all" type="checkbox"/>
+<div class="flex-1">
+<p class="text-[#111813] dark:text-white text-base font-medium">橄榄油 (500ml)</p>
+<p class="text-xs text-gray-400">原装进口</p>
+</div>
+<span class="material-symbols-outlined text-gray-300">drag_indicator</span>
+</label>
+</div>
+</section>
+<div class="px-4 mt-6">
+<div class="flex items-center gap-3 bg-gray-100 dark:bg-gray-800/50 rounded-xl px-4 py-3 border border-transparent focus-within:border-primary/30 transition-all">
+<span class="material-symbols-outlined text-gray-400">add</span>
+<input class="bg-transparent border-none focus:ring-0 w-full p-0 text-base placeholder:text-gray-400 dark:text-white font-medium" placeholder="添加自定义商品..." type="text"/>
+</div>
+</div>
+</main>
+<div class="fixed bottom-8 left-1/2 -translate-x-1/2 w-[90%] max-w-[380px] bg-[#111813] dark:bg-primary text-white dark:text-black py-4 px-6 rounded-full flex justify-between items-center shadow-2xl z-40">
+<div class="flex items-center gap-3">
+<div class="bg-primary dark:bg-black/20 size-6 rounded-full flex items-center justify-center text-[12px] font-bold text-black dark:text-white">5</div>
+<span class="text-sm font-bold">个商品待下单</span>
+</div>
+<span class="material-symbols-outlined text-xl">shopping_cart_checkout</span>
+</div>
+</div>
+
+</body></html>

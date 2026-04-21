@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Family Member Management - NutriFlow</title>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#13ec5b",
+                        "background-light": "#f6f8f6",
+                        "background-dark": "#102216",
+                    },
+                    fontFamily: {
+                        "display": ["Manrope", "sans-serif"]
+                    },
+                    borderRadius: {"DEFAULT": "0.5rem", "lg": "1rem", "xl": "1.5rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style>
+        /* Custom toggle switch styles */
+        .toggle-checkbox:checked {
+            right: 0;
+            border-color: #13ec5b;
+        }
+        .toggle-checkbox:checked + .toggle-label {
+            background-color: #13ec5b;
+        }
+        
+        /* Hide scrollbar for clean UI */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark font-display antialiased min-h-screen flex flex-col text-[#111418] dark:text-[#e0e2e0]">
+<!-- Top App Bar -->
+<div class="sticky top-0 z-50 flex items-center justify-between bg-background-light/90 dark:bg-background-dark/90 backdrop-blur-md px-4 py-3">
+<div class="flex size-10 items-center justify-center rounded-full active:bg-gray-200 dark:active:bg-gray-800 cursor-pointer">
+<span class="material-symbols-outlined text-2xl">chevron_left</span>
+</div>
+<h2 class="text-lg font-bold leading-tight tracking-tight flex-1 text-center pr-10">家庭成员</h2>
+</div>
+<!-- Main Content -->
+<main class="flex-1 flex flex-col gap-6 p-4 pb-24 overflow-y-auto no-scrollbar">
+<!-- Section 1: My Family -->
+<section>
+<h1 class="text-[22px] font-bold leading-tight tracking-tight mb-4 px-1">我的家庭</h1>
+<div class="bg-white dark:bg-[#1A2C22] rounded-xl p-5 shadow-[0_2px_8px_rgba(0,0,0,0.04)] dark:shadow-none">
+<div class="grid grid-cols-4 gap-4 sm:gap-6">
+<!-- Member 1: Dad -->
+<div class="flex flex-col items-center gap-2 group cursor-pointer">
+<div class="relative size-16 rounded-full overflow-hidden ring-2 ring-transparent group-hover:ring-primary/50 transition-all">
+<div class="w-full h-full bg-center bg-cover" data-alt="Portrait of an asian middle-aged man smiling" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBEnrpfpDFUDnp4B8Qeog0jkbgXuMZ9Rf9eyJ2yjzn6ZgD4iQH2xChpg8k2SGQwH9hMU9O_RF70s7xW3db8d6b4Y4zP2m6Mq0xSTfMiQGzasGp2AicJGMq-QW1ExGsJt8hfNeXXET4V44DrntSL7AR0ZP1nzPmP_UQVGvXY8DEoJs_-2rKqHx4wmaPlfP7kXYHdNrOUrT8652aiCcbP-uMR0ca7L8rPD5jtY2N2UqVO6spvgJULl-nkaEE37ZAI1CM7fs9Iuvg5IWKm');"></div>
+</div>
+<span class="text-sm font-medium text-center truncate w-full">爸爸</span>
+</div>
+<!-- Member 2: Mom -->
+<div class="flex flex-col items-center gap-2 group cursor-pointer">
+<div class="relative size-16 rounded-full overflow-hidden ring-2 ring-transparent group-hover:ring-primary/50 transition-all">
+<div class="w-full h-full bg-center bg-cover" data-alt="Portrait of an asian middle-aged woman smiling" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDerSoqIKH7oRJMX-uEBJvvGBuirxw2arOJ_9PkHs-S98l3PJlTpyok0ZwKxbDoyn8To44Z5JHPFr3FZgOdwSdChk80kue5XXZlF0jlcG0hwuld6Y6xLrP0d3ryFCiCAdQqYWSg8qLvvNMoOzvq8XSHBJo_fSIx4oI7Yq2KXve1FoYW9-K3pVr3xp36ghLn_KrA5XfH3Snikqggwl9WpkskLKq24aN5Jv898vvM7M-6FAF54nGE_R308YKayKF7maz5X4tPB4MUuwC5');"></div>
+</div>
+<span class="text-sm font-medium text-center truncate w-full">妈妈</span>
+</div>
+<!-- Member 3: Me -->
+<div class="flex flex-col items-center gap-2 group cursor-pointer">
+<div class="relative size-16 rounded-full overflow-hidden ring-2 ring-primary ring-offset-2 ring-offset-white dark:ring-offset-[#1A2C22]">
+<div class="w-full h-full bg-center bg-cover" data-alt="Portrait of a young asian man smiling" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBmW76YPidPbP0Fbr-_Zfu8J5Qk3k3m-rlhdjjEEFUW-7cGvixwDIuTkUCTcR5wjIaA6KWL9XvzhPglIANG4Cx1GyWIYNcJQZsZJZ95HlNiXrFiZ1UngdypAhUFraU4_GaMmBUrpd1tA8xZ1xVKJUvMoVGoqiFXSH5Ijhx0j0Qq38NG_KuycbqIwP3dPXBcY-1tCDZPUCLTTxkSCBXI0UAuLrg3F3UteUUgxAbv_Vy6UPM0-zJuPnqWi5Ahb_EVpKaGiEjPeahs4HTx');"></div>
+<div class="absolute inset-0 bg-black/10"></div> <!-- Subtle overlay for 'me' -->
+</div>
+<span class="text-sm font-bold text-primary text-center truncate w-full">我</span>
+</div>
+<!-- Invite Button -->
+<div class="flex flex-col items-center gap-2 group cursor-pointer">
+<div class="size-16 rounded-full border-2 border-dashed border-primary/40 bg-primary/5 flex items-center justify-center text-primary group-hover:bg-primary/10 group-active:scale-95 transition-all">
+<span class="material-symbols-outlined text-3xl">add</span>
+</div>
+<span class="text-sm font-medium text-center text-gray-500 dark:text-gray-400">邀请</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Section 2: Permissions -->
+<section>
+<h1 class="text-[22px] font-bold leading-tight tracking-tight mb-4 px-1">权限设置</h1>
+<div class="flex flex-col bg-white dark:bg-[#1A2C22] rounded-xl overflow-hidden shadow-[0_2px_8px_rgba(0,0,0,0.04)] dark:shadow-none divide-y divide-gray-100 dark:divide-gray-800">
+<!-- Permission Item 1 -->
+<div class="flex items-center justify-between p-4 min-h-[72px] hover:bg-gray-50 dark:hover:bg-white/5 transition-colors">
+<div class="flex items-center gap-4">
+<div class="flex items-center justify-center rounded-lg bg-[#e7f3eb] dark:bg-primary/20 shrink-0 size-10 text-[#0d1b12] dark:text-primary">
+<span class="material-symbols-outlined">inventory_2</span>
+</div>
+<div class="flex flex-col">
+<p class="text-base font-medium leading-normal">共享库存查看</p>
+<p class="text-xs text-gray-500 dark:text-gray-400 mt-0.5">允许成员查看冰箱剩余</p>
+</div>
+</div>
+<div class="shrink-0">
+<label class="relative inline-flex items-center cursor-pointer">
+<input checked="" class="sr-only peer" type="checkbox"/>
+<div class="w-11 h-6 bg-gray-200 peer-focus:outline-none rounded-full peer dark:bg-gray-700 peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary"></div>
+</label>
+</div>
+</div>
+<!-- Permission Item 2 -->
+<div class="flex items-center justify-between p-4 min-h-[72px] hover:bg-gray-50 dark:hover:bg-white/5 transition-colors">
+<div class="flex items-center gap-4">
+<div class="flex items-center justify-center rounded-lg bg-[#e7f3eb] dark:bg-primary/20 shrink-0 size-10 text-[#0d1b12] dark:text-primary">
+<span class="material-symbols-outlined">checklist</span>
+</div>
+<div class="flex flex-col">
+<p class="text-base font-medium leading-normal">共同管理清单</p>
+<p class="text-xs text-gray-500 dark:text-gray-400 mt-0.5">允许成员添加或删除物品</p>
+</div>
+</div>
+<div class="shrink-0">
+<label class="relative inline-flex items-center cursor-pointer">
+<input checked="" class="sr-only peer" type="checkbox"/>
+<div class="w-11 h-6 bg-gray-200 peer-focus:outline-none rounded-full peer dark:bg-gray-700 peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary"></div>
+</label>
+</div>
+</div>
+<!-- Permission Item 3 (Additional for fullness) -->
+<div class="flex items-center justify-between p-4 min-h-[72px] hover:bg-gray-50 dark:hover:bg-white/5 transition-colors">
+<div class="flex items-center gap-4">
+<div class="flex items-center justify-center rounded-lg bg-[#e7f3eb] dark:bg-primary/20 shrink-0 size-10 text-[#0d1b12] dark:text-primary">
+<span class="material-symbols-outlined">notifications_active</span>
+</div>
+<div class="flex flex-col">
+<p class="text-base font-medium leading-normal">临期提醒</p>
+<p class="text-xs text-gray-500 dark:text-gray-400 mt-0.5">同步接收食物过期通知</p>
+</div>
+</div>
+<div class="shrink-0">
+<label class="relative inline-flex items-center cursor-pointer">
+<input class="sr-only peer" type="checkbox"/>
+<div class="w-11 h-6 bg-gray-200 peer-focus:outline-none rounded-full peer dark:bg-gray-700 peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary"></div>
+</label>
+</div>
+</div>
+</div>
+</section>
+<!-- Info Card / Helper Text -->
+<div class="px-2">
+<p class="text-sm text-gray-400 dark:text-gray-500 text-center leading-relaxed">
+                只有家庭管理员可以修改上述权限设置。<br/>
+                新加入的成员将默认拥有“查看”权限。
+            </p>
+</div>
+</main>
+<!-- Bottom Navigation -->
+<nav class="fixed bottom-0 left-0 w-full bg-white dark:bg-[#1A2C22] border-t border-gray-100 dark:border-gray-800 pb-safe pt-2 px-2 z-40">
+<div class="grid grid-cols-4 h-16">
+<a class="flex flex-col items-center justify-center gap-1 text-gray-400 hover:text-primary dark:text-gray-500 dark:hover:text-primary transition-colors" href="#">
+<span class="material-symbols-outlined">home</span>
+<span class="text-[10px] font-medium">首页</span>
+</a>
+<a class="flex flex-col items-center justify-center gap-1 text-gray-400 hover:text-primary dark:text-gray-500 dark:hover:text-primary transition-colors" href="#">
+<span class="material-symbols-outlined">kitchen</span>
+<span class="text-[10px] font-medium">库存</span>
+</a>
+<a class="flex flex-col items-center justify-center gap-1 text-gray-400 hover:text-primary dark:text-gray-500 dark:hover:text-primary transition-colors" href="#">
+<span class="material-symbols-outlined">menu_book</span>
+<span class="text-[10px] font-medium">食谱</span>
+</a>
+<a class="flex flex-col items-center justify-center gap-1 text-primary" href="#">
+<span class="material-symbols-outlined filled">person</span>
+<span class="text-[10px] font-medium">我的</span>
+</a>
+</div>
+<!-- Safe area spacing for iOS home indicator -->
+<div class="h-5 w-full"></div>
+</nav>
+</body></html>

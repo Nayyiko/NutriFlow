@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>食材清单优化 - 控件方案</title>
+    <style>
+        /* --- 基础重置与布局 (保持原样) --- */
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            background-color: #f5f7fa; /* 原图背景色 */
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 16px;
+            margin: 0;
+        }
+
+        /* --- 卡片通用样式 --- */
+        .card {
+            background: white;
+            width: 100%;
+            max-width: 375px; /* 模拟手机宽度 */
+            border-radius: 16px;
+            padding: 16px 20px; /* 稍微增加两侧内边距 */
+            box-shadow: 0 1px 3px rgba(0,0,0,0.05); /* 更柔和的阴影 */
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start; /* 顶部对齐，防止高度不一致跳动 */
+            box-sizing: border-box;
+        }
+
+        /* 左侧内容区布局 */
+        .content-col {
+            display: flex;
+            flex-direction: column;
+            /* gap: 4px;  移除固定gap，用margin控制更灵活 */
+        }
+
+        /* 顶部状态标签 (今日过期) */
+        .status-tag {
+            font-size: 11px;
+            color: #ef4444;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+        .status-dot {
+            width: 6px;
+            height: 6px;
+            background-color: #ef4444;
+            border-radius: 50%;
+        }
+
+        /* 食材名称 */
+        .title {
+            font-size: 18px;
+            font-weight: 700;
+            color: #1f2937;
+            line-height: 1.3;
+            margin-bottom: 10px; /* 增加标题与下方控件的距离 */
+        }
+
+        /* 底部品类标签 (蔬菜/水果) */
+        .category-tag {
+            font-size: 11px;
+            color: #10b981;
+            background-color: #ecfdf5;
+            padding: 3px 10px;
+            border-radius: 12px;
+            width: fit-content;
+            margin-top: 10px; /* 增加与上方控件的距离 */
+        }
+
+        /* 右侧图标操作区 */
+        .actions-col {
+            display: flex;
+            gap: 14px;
+            color: #9ca3af; /* 默认灰色 */
+            padding-top: 10px; /* 与左侧视觉对齐 */
+        }
+        .icon-btn {
+            width: 20px;
+            height: 20px;
+            cursor: pointer;
+            transition: color 0.2s;
+        }
+        .icon-btn:hover {
+            color: #1f2937; /* 悬停变深色 */
+        }
+
+        /* --- 核心优化：美化后的数量步进器控件 --- */
+        .stepper-control {
+            display: flex;
+            align-items: center;
+            /* 使用极淡的背景替代边框，增加通透感 */
+            background-color: #f3f4f6; 
+            border-radius: 24px; /* 充分的圆角 */
+            padding: 2px; /* 内部留白 */
+            width: fit-content;
+        }
+
+        /* 加减按钮 */
+        .stepper-btn {
+            width: 32px;  /* 增大触控区域，不再拥挤 */
+            height: 32px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #6b7280; /* 默认中性灰，不抢眼 */
+            background-color: transparent;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 18px;
+            font-weight: 500;
+            user-select: none; /* 防止快速点击时选中文字 */
+            transition: all 0.2s ease;
+        }
+
+        /* 按钮交互效果 */
+        .stepper-btn:hover {
+            background-color: #fff; /* 悬停时背景变白凸显 */
+            color: #10b981; /* 颜色变主题绿 */
+            box-shadow: 0 1px 2px rgba(0,0,0,0.08);
+        }
+        .stepper-btn:active {
+            transform: scale(0.92); /* 点击微缩反馈 */
+            background-color: #ecfdf5;
+        }
+
+        /* 中间数字显示 */
+        .stepper-value {
+            font-size: 15px;
+            font-weight: 600;
+            color: #1f2937;
+            min-width: 36px; /* 给予足够的宽度，数字两侧留白 */
+            text-align: center;
+            margin: 0 2px; /* 额外的微调间距 */
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="card">
+        <div class="content-col">
+            <div class="status-tag">
+                <div class="status-dot"></div>今日过期
+            </div>
+            <div class="title">西红柿</div>
+            
+            <div class="stepper-control">
+                <div class="stepper-btn" onclick="decrease(this)">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+                </div>
+                <div class="stepper-value">1</div>
+                <div class="stepper-btn" onclick="increase(this)">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+                </div>
+            </div>
+            <div class="category-tag">蔬菜</div>
+        </div>
+
+        <div class="actions-col">
+            <svg class="icon-btn" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z"></path></svg>
+            <svg class="icon-btn" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path></svg>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="content-col">
+            <div class="status-tag"><div class="status-dot"></div>今日过期</div>
+            <div class="title">香蕉</div>
+            
+            <div class="stepper-control">
+                <div class="stepper-btn" onclick="decrease(this)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="5" y1="12" x2="19" y2="12"></line></svg></div>
+                <div class="stepper-value">1</div>
+                <div class="stepper-btn" onclick="increase(this)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg></div>
+            </div>
+
+            <div class="category-tag">水果</div>
+        </div>
+        <div class="actions-col">
+            <svg class="icon-btn" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z"></path></svg>
+            <svg class="icon-btn" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path></svg>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="content-col">
+            <div class="status-tag"><div class="status-dot"></div>今日过期</div>
+            <div class="title">鸡蛋</div>
+            
+            <div class="stepper-control">
+                <div class="stepper-btn" onclick="decrease(this)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="5" y1="12" x2="19" y2="12"></line></svg></div>
+                <div class="stepper-value">12</div>
+                <div class="stepper-btn" onclick="increase(this)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg></div>
+            </div>
+
+            <div class="category-tag">肉蛋</div>
+        </div>
+        <div class="actions-col">
+            <svg class="icon-btn" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z"></path></svg>
+            <svg class="icon-btn" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path></svg>
+        </div>
+    </div>
+
+    <script>
+        function increase(element) {
+            const valueDisplay = element.parentNode.querySelector('.stepper-value');
+            let value = parseInt(valueDisplay.innerText);
+            valueDisplay.innerText = value + 1;
+        }
+        function decrease(element) {
+            const valueDisplay = element.parentNode.querySelector('.stepper-value');
+            let value = parseInt(valueDisplay.innerText);
+            if (value > 0) {
+                valueDisplay.innerText = value - 1;
+            }
+        }
+    </script>
+</body>
+</html>

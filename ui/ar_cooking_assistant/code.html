@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html class="dark" lang="zh-CN"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>AR 烹饪助手 - NutriFlow (膳流 · 智控)</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#13ec5b",
+                        "background-light": "#f6f8f6",
+                        "background-dark": "#102216",
+                    },
+                    fontFamily: {
+                        "display": ["Space Grotesk", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "sans-serif"]
+                    },
+                    borderRadius: { "DEFAULT": "0.5rem", "lg": "1rem", "xl": "1.5rem", "full": "9999px" },
+                },
+            },
+        }
+    </script>
+<style type="text/tailwindcss">
+        body {
+            font-family: 'Space Grotesk', 'PingFang SC', sans-serif;
+            -webkit-font-smoothing: antialiased;
+        }
+        .timer-ring-bg {
+            stroke: rgba(19, 236, 91, 0.1);
+        }
+        .timer-ring-active {
+            stroke: #13ec5b;
+            stroke-dasharray: 283;
+            stroke-dashoffset: 70;stroke-linecap: round;
+        }
+        body {
+            min-height: max(884px, 100dvh);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-dark text-white min-h-screen flex flex-col font-display">
+<header class="flex items-center justify-between p-6 pt-12">
+<button class="flex items-center justify-center size-10 rounded-full bg-white/10 text-white">
+<span class="material-symbols-outlined">close</span>
+</button>
+<div class="flex flex-col items-center">
+<span class="text-primary text-[10px] font-bold uppercase tracking-widest mb-1">NutriFlow AR 烹饪助手</span>
+<h2 class="text-white text-lg font-bold leading-tight">步骤 2/5</h2>
+</div>
+<button class="flex items-center gap-2 bg-white/10 hover:bg-white/20 transition-colors px-4 py-2 rounded-full border border-white/20">
+<span class="material-symbols-outlined text-primary text-sm">view_in_ar</span>
+<span class="text-xs font-bold tracking-tight">查看 3D 演示</span>
+</button>
+</header>
+<main class="flex-1 flex flex-col items-center justify-center px-8 text-center">
+<h1 class="text-white text-2xl md:text-3xl font-bold leading-relaxed mb-12 max-w-md">
+            将打好的蛋液倒入热油中，<span class="text-primary italic">快速翻炒</span>
+</h1>
+<div class="relative flex items-center justify-center mb-12">
+<svg class="size-64 -rotate-90 transform">
+<circle class="timer-ring-bg" cx="128" cy="128" fill="transparent" r="110" stroke-width="12"></circle>
+<circle class="timer-ring-active shadow-[0_0_20px_rgba(19,236,91,0.5)]" cx="128" cy="128" fill="transparent" r="110" stroke-width="12"></circle>
+</svg>
+<div class="absolute inset-0 flex flex-col items-center justify-center">
+<span class="text-7xl font-bold tracking-tighter">45</span>
+<span class="text-primary text-sm font-medium tracking-[0.2em] mt-1">秒倒计时</span>
+</div>
+<div class="absolute size-56 bg-primary/10 rounded-full blur-3xl -z-10 animate-pulse"></div>
+</div>
+<div class="flex gap-4 w-full max-w-xs mb-8">
+<div class="flex grow basis-0 flex-col items-stretch gap-2">
+<div class="flex h-12 items-center justify-center rounded-xl bg-white/5 border border-white/10">
+<p class="text-white text-xl font-bold tracking-tight">00</p>
+</div>
+<p class="text-white/40 text-[10px] font-bold uppercase tracking-widest">分</p>
+</div>
+<div class="flex grow basis-0 flex-col items-stretch gap-2">
+<div class="flex h-12 items-center justify-center rounded-xl bg-primary/20 border border-primary/40">
+<p class="text-primary text-xl font-bold tracking-tight">45</p>
+</div>
+<p class="text-primary text-[10px] font-bold uppercase tracking-widest">秒</p>
+</div>
+</div>
+</main>
+<footer class="p-6 pb-10 flex flex-col gap-6">
+<div class="flex flex-col gap-2">
+<div class="flex justify-between items-end">
+<p class="text-white/60 text-[10px] font-bold uppercase tracking-widest">总体进度</p>
+<p class="text-primary text-sm font-bold">40%</p>
+</div>
+<div class="h-1.5 w-full bg-white/10 rounded-full overflow-hidden">
+<div class="h-full bg-primary rounded-full" style="width: 40%;"></div>
+</div>
+</div>
+<div class="flex gap-4">
+<button class="flex-1 flex cursor-pointer items-center justify-center rounded-xl h-14 bg-white/10 text-white text-base font-bold transition-all active:scale-95 border border-white/5">
+<span class="truncate">上一步</span>
+</button>
+<button class="flex-[1.5] flex cursor-pointer items-center justify-center rounded-xl h-14 bg-primary text-background-dark text-base font-bold shadow-[0_8px_24px_rgba(19,236,91,0.3)] transition-all active:scale-95">
+<span class="truncate">完成，下一步</span>
+<span class="material-symbols-outlined ml-2">arrow_forward</span>
+</button>
+</div>
+</footer>
+<div class="h-4 bg-transparent"></div>
+
+</body></html>

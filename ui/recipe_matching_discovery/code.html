@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html class="light" lang="zh-CN"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>NutriFlow - 智能食谱</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&amp;family=Noto+Sans+SC:wght@400;500;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#13ec5b",
+                        "background-light": "#f6f8f6",
+                        "background-dark": "#102216",
+                    },
+                    fontFamily: {
+                        "display": ["Space Grotesk", "Noto Sans SC", "sans-serif"],
+                        "sans": ["Noto Sans SC", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.5rem",
+                        "lg": "1rem",
+                        "xl": "1.5rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .material-symbols-outlined.fill-current {
+            font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body {
+            font-family: 'Noto Sans SC', sans-serif;
+        }
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+<style>
+        body {
+            min-height: max(884px, 100dvh);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark min-h-screen flex justify-center">
+<div class="relative flex h-full min-h-screen w-full max-w-md flex-col bg-white dark:bg-background-dark overflow-x-hidden shadow-2xl">
+<div class="sticky top-0 z-20 bg-white/80 dark:bg-background-dark/80 backdrop-blur-md px-4 py-3 flex items-center justify-between border-b border-gray-100 dark:border-gray-800">
+<div class="text-[#111813] dark:text-white flex size-10 shrink-0 items-center justify-center rounded-full hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors cursor-pointer">
+<span class="material-symbols-outlined">arrow_back_ios_new</span>
+</div>
+<h2 class="text-[#111813] dark:text-white text-lg font-bold leading-tight tracking-tight flex-1 text-center font-display">智能食谱</h2>
+<div class="text-[#111813] dark:text-white flex size-10 shrink-0 items-center justify-center rounded-full hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors cursor-pointer">
+<span class="material-symbols-outlined">search</span>
+</div>
+</div>
+<div class="pt-4 pb-2">
+<div class="px-4 flex items-center justify-between mb-2">
+<span class="text-xs font-bold uppercase tracking-wider text-gray-500 dark:text-gray-400">已选库存食材</span>
+<span class="text-xs font-medium text-primary cursor-pointer">+ 添加更多</span>
+</div>
+<div class="flex gap-2 p-3 px-4 overflow-x-auto no-scrollbar">
+<div class="flex h-9 shrink-0 items-center justify-center gap-x-2 rounded-xl bg-primary/20 border border-primary/30 px-4 transition-all hover:bg-primary/30 cursor-pointer">
+<p class="text-[#111813] dark:text-white text-sm font-semibold leading-normal font-display">鸡蛋 ✕</p>
+</div>
+<div class="flex h-9 shrink-0 items-center justify-center gap-x-2 rounded-xl bg-primary/20 border border-primary/30 px-4 transition-all hover:bg-primary/30 cursor-pointer">
+<p class="text-[#111813] dark:text-white text-sm font-semibold leading-normal font-display">西红柿 ✕</p>
+</div>
+<div class="flex h-9 shrink-0 items-center justify-center gap-x-2 rounded-xl bg-gray-100 dark:bg-gray-800 px-4 opacity-60">
+<p class="text-[#111813] dark:text-white text-sm font-medium leading-normal font-display">+ 库存</p>
+</div>
+</div>
+</div>
+<div class="flex-1 overflow-y-auto pb-28 no-scrollbar">
+<div class="px-4 py-2">
+<div class="flex justify-between items-end mb-3">
+<div>
+<h3 class="text-[#111813] dark:text-white text-xl font-bold leading-tight tracking-[-0.015em] font-display">匹配结果</h3>
+<p class="text-gray-500 text-sm mt-1">找到 12 个匹配食谱</p>
+</div>
+</div>
+<div class="flex gap-2 overflow-x-auto no-scrollbar pb-2">
+<button class="flex items-center gap-1.5 bg-[#111813] text-white px-3.5 py-2 rounded-full text-xs font-bold whitespace-nowrap dark:bg-primary dark:text-[#111813] shadow-md shadow-gray-200 dark:shadow-none transition-transform active:scale-95">
+<span class="material-symbols-outlined text-sm">auto_awesome</span>
+                        根据库存智能排序
+                    </button>
+<button class="flex items-center gap-1 bg-white border border-gray-200 text-gray-600 px-3.5 py-2 rounded-full text-xs font-medium whitespace-nowrap dark:bg-gray-800 dark:border-gray-700 dark:text-gray-300">
+                        综合排序
+                    </button>
+<button class="flex items-center gap-1 bg-white border border-gray-200 text-gray-600 px-3.5 py-2 rounded-full text-xs font-medium whitespace-nowrap dark:bg-gray-800 dark:border-gray-700 dark:text-gray-300">
+                        评分最高
+                    </button>
+</div>
+</div>
+<div class="p-4 pt-1 space-y-4 @container">
+<div class="flex flex-col items-stretch justify-start rounded-2xl @xl:flex-row @xl:items-start shadow-sm border border-gray-100 dark:border-gray-800 bg-white dark:bg-gray-900 overflow-hidden group cursor-pointer">
+<div class="relative w-full aspect-[4/3] @xl:w-48 @xl:aspect-square overflow-hidden">
+<div class="absolute top-3 left-3 z-10 bg-primary border border-white/20 px-3 py-1.5 rounded-lg shadow-lg flex items-center gap-1.5">
+<span class="material-symbols-outlined text-base text-[#111813]">check_circle</span>
+<span class="text-[11px] font-bold text-[#111813] leading-none tracking-tight">食材已齐全，可立即开火</span>
+</div>
+<div class="w-full h-full bg-center bg-no-repeat bg-cover transition-transform duration-500 group-hover:scale-110" data-alt="Classic Tomato &amp; Egg" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuAHq6KNg7WxGvFlq4k346FQAejHIBbj3LemYUqDUtha4g4j6b66d-sTzC7Nikz8ptMt0CsoE8Msabo9PZseHyRBdQeTxzXsSXd5FaCnnI-T7u0yaJFEywdHWUw_nHCdrIehLdrKgWX2j6_9mWEe0HGvTJqzwUtLs0OWXTNar10vrsrOKmNAMFZmjm9pfaPxupdDoc3HDjo3LJaUhCj2t6ZFIrR3KZulg_96h6Ix4x8xmalwCnJvO7tq78WYGn9GzxkqCbgfvFBOwWx9");'>
+</div>
+</div>
+<div class="flex w-full grow flex-col items-stretch justify-center gap-2 py-4 px-5">
+<div class="flex justify-between items-start">
+<p class="text-[#111813] dark:text-white text-lg font-bold leading-tight font-display">西红柿炒鸡蛋</p>
+<span class="material-symbols-outlined text-gray-400 hover:text-red-500 transition-colors">favorite</span>
+</div>
+<div class="flex items-center gap-4 py-1">
+<div class="flex items-center gap-1 text-gray-500 dark:text-gray-400">
+<span class="material-symbols-outlined text-sm">schedule</span>
+<span class="text-xs font-medium">10 分钟</span>
+</div>
+<div class="flex items-center gap-1 text-gray-500 dark:text-gray-400">
+<span class="material-symbols-outlined text-sm">signal_cellular_alt</span>
+<span class="text-xs font-medium">低难度</span>
+</div>
+</div>
+<div class="mt-2 flex items-center justify-between">
+<div class="flex -space-x-2">
+<div class="w-6 h-6 rounded-full bg-primary/20 border-2 border-white dark:border-gray-900 flex items-center justify-center text-[10px] font-bold" title="鸡蛋">🥚</div>
+<div class="w-6 h-6 rounded-full bg-primary/20 border-2 border-white dark:border-gray-900 flex items-center justify-center text-[10px] font-bold" title="西红柿">🍅</div>
+<div class="w-6 h-6 rounded-full bg-gray-200 border-2 border-white dark:border-gray-900 flex items-center justify-center text-[10px] font-bold text-gray-500" title="盐">+1</div>
+</div>
+<button class="flex min-w-[80px] cursor-pointer items-center justify-center overflow-hidden rounded-xl h-8 px-3 bg-primary/10 text-primary hover:bg-primary hover:text-[#111813] transition-all text-xs font-bold font-display">
+<span class="truncate">去烹饪</span>
+</button>
+</div>
+</div>
+</div>
+<div class="flex flex-col items-stretch justify-start rounded-2xl @xl:flex-row @xl:items-start shadow-sm border border-gray-100 dark:border-gray-800 bg-white dark:bg-gray-900 overflow-hidden group opacity-90 cursor-pointer">
+<div class="relative w-full aspect-[4/3] @xl:w-48 @xl:aspect-square overflow-hidden">
+<div class="absolute top-3 left-3 z-10 bg-gray-200 dark:bg-gray-700 px-3 py-1 rounded-full text-[10px] font-bold text-[#111813] dark:text-white shadow-lg">
+                            85% 匹配
+                        </div>
+<div class="w-full h-full bg-center bg-no-repeat bg-cover grayscale-[30%] transition-transform duration-500 group-hover:scale-110" data-alt="Avocado &amp; Egg Toast" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuCVbP56ZekMmHN5ewrRE-QsYOM1X16PwIJ4seaQ3Sr0TPp3H7B-4H-dI7MS8J-sfUA_UWrm6g1nx_14gA1fhCWvGyg1zfL44Fqvxm9Lklsbrz7kwme8LLuAL3kQ87Dtr5bRgzRYDXUt2IC9Qv9I8EeNvfX0IarV41n2rwMszWoLVJLojP695jCT3H_CFx6463pGIkg5bCJDgx2TnIZjMcGdLM-fJtXEDaMaNluMWlhL42UVVHm_0MSpIAa667KvWTE7Dp-WkbJncWDK");'>
+</div>
+</div>
+<div class="flex w-full grow flex-col items-stretch justify-center gap-2 py-4 px-5">
+<div class="flex justify-between items-start">
+<p class="text-[#111813] dark:text-white text-lg font-bold leading-tight font-display">牛油果鸡蛋吐司</p>
+<span class="material-symbols-outlined text-gray-400 hover:text-red-500 transition-colors">favorite</span>
+</div>
+<p class="text-orange-600 text-[10px] font-bold uppercase tracking-tight flex items-center gap-1">
+<span class="material-symbols-outlined text-[12px]">warning</span>
+                            缺：牛油果、吐司
+                        </p>
+<div class="flex items-center gap-4 py-1">
+<div class="flex items-center gap-1 text-gray-500 dark:text-gray-400">
+<span class="material-symbols-outlined text-sm">schedule</span>
+<span class="text-xs font-medium">5 分钟</span>
+</div>
+<div class="flex items-center gap-1 text-gray-500 dark:text-gray-400">
+<span class="material-symbols-outlined text-sm">signal_cellular_alt_1_bar</span>
+<span class="text-xs font-medium">极简</span>
+</div>
+</div>
+<div class="mt-2 flex items-center justify-between">
+<div class="flex -space-x-2">
+<div class="w-6 h-6 rounded-full bg-primary/20 border-2 border-white dark:border-gray-900 flex items-center justify-center text-[10px] font-bold" title="鸡蛋">🥚</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="absolute bottom-0 left-0 w-full bg-white dark:bg-background-dark border-t border-gray-100 dark:border-gray-800 z-30 pb-safe">
+<div class="flex justify-between items-center px-1">
+<button class="flex flex-1 flex-col items-center justify-center py-3 gap-1 text-gray-400 hover:text-[#111813] dark:hover:text-white transition-colors">
+<span class="material-symbols-outlined">home</span>
+<span class="text-[10px] font-medium">首页</span>
+</button>
+<button class="flex flex-1 flex-col items-center justify-center py-3 gap-1 text-[#111813] dark:text-primary transition-colors">
+<span class="material-symbols-outlined fill-current">restaurant_menu</span>
+<span class="text-[10px] font-bold">食谱</span>
+</button>
+<div class="flex flex-1 justify-center -mt-6">
+<button class="flex items-center justify-center size-14 rounded-full bg-[#111813] dark:bg-primary text-white dark:text-[#111813] shadow-xl border-4 border-white dark:border-background-dark active:scale-95 transition-transform">
+<span class="material-symbols-outlined text-2xl">qr_code_scanner</span>
+</button>
+</div>
+<button class="flex flex-1 flex-col items-center justify-center py-3 gap-1 text-gray-400 hover:text-[#111813] dark:hover:text-white transition-colors">
+<span class="material-symbols-outlined">checklist</span>
+<span class="text-[10px] font-medium">清单</span>
+</button>
+<button class="flex flex-1 flex-col items-center justify-center py-3 gap-1 text-gray-400 hover:text-[#111813] dark:hover:text-white transition-colors">
+<span class="material-symbols-outlined">person</span>
+<span class="text-[10px] font-medium">我的</span>
+</button>
+</div>
+<div class="w-full flex justify-center pb-2">
+<div class="w-32 h-1 bg-black/20 dark:bg-white/20 rounded-full"></div>
+</div>
+</div>
+</div>
+
+</body></html>
